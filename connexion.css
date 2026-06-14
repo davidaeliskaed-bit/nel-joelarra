@@ -1,0 +1,101 @@
+
+
+*{
+    margin: 0px;
+    padding: 0px;
+    font-family: "Quicksand", sans-serif;
+    box-sizing: border-box;
+}
+
+.signup{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin-left: 90%;
+    margin-top: -50%;
+}
+
+.acc button{
+    left: 50%;
+}
+
+span{
+    color: #e8c84a;
+}
+
+h1{
+    font-size: 45px;
+}
+
+label{
+    color: #e8c84a;
+    font-weight: 500;
+}
+
+a{
+    text-decoration: none;
+    color: #e8c84a;
+    font-weight: 700;
+    font-size: 11pt;
+}
+
+.signup .left img{
+    width: 250px;
+}
+
+.signup .rigth form{
+    margin-top: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 300px;
+    padding: 10px;
+    padding-right: 10px;
+}
+
+.signup .rigth form .formItem{
+    margin-bottom: 8px;
+    width: 100%;
+}
+
+.signup .rigth form .formItem input{
+    width: 100%;
+    border: solid 1px gray;
+    border-radius: 8px;
+    height: 30px;
+}
+
+.signup .rigth form .bouton{
+    background-color: #e8c84a;
+    height: 35px;
+    margin-top: 20px;
+    border-radius: 8px;
+    color: #000;
+    border: none;
+    width: 100%;
+    cursor: pointer;
+    transition: background 0.2s;
+    transition: 0.1s;
+}
+
+  .signup .rigth form .bouton:hover { 
+    background:  #f5d76e;
+    scale: 1.1; 
+  }
+
+
+.signup .rigth form .signOrLog{
+    margin-top: 25px;
+}
+
+.signup .rigth form .signOrLog a{
+    color: #e8c84a;
+}
+
+@media (max-width: 704px){
+    .signup{
+        flex-direction: column;
+    }
+}

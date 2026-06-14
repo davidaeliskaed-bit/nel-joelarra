@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEL'SpleX —</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <strong><a href="#" class="logo">NEL<span class="logo-apostrophe">'</span><span>SpleX</span></a></strong>
+  <ul>
+    <li><a href="accueil.html" class="active">Accueil</a></li>
+    <li><a href="tendances.html">Tendances</a></li>
+    <li><a href="categories-sec.html">Catégories</a></li>
+    <li><a href="nouveautes.html">Nouveautés</a></li>
+    <li><a href="code-section.html">Code</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <button class="btn-search" title="Rechercher">
+
+      <img src="../GIF. icons/wired-lineal-21-avatar-hover-looking-around.gif" alt="" width="35px" >
+      <!--<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/>
+      <path d="m21 21-4.35-4.35"/></svg> -->
+
+    </button>
+    <button class="btn-login"><a href="connexion.html">Connexion</a></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="accueil">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span> En vedette cette semaine
+    </div>
+    <h1>ARCANE <em>season 2</em></h1>
+    <p>
+    </p>
+
+    <div class="hero-btns">
+      
+      <a href="#" class="btn-primary" onclick="openModal({
+        title:'Interstellar 2',year:2024,rating:'9.1',genre:'Sci-Fi',duration:'2h 47min'}); return false;"> 
+        <span class="btn-icon">▶</span> Regarder maintenant
+      </a>
+
+      <a href="#" class="btn-ghost" onclick="showToast('Téléchargement démarré…'); return false;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Télécharger
+      </a>
+
+    </div>
+    <div class="hero-meta">
+      <span class="rating">⭐ 9.1/10</span>
+      <span class="sep">|</span>
+      <span>2h 47min</span>
+      <span class="sep">|</span>
+      <span>Science-Fiction</span>
+      <span class="sep">|</span>
+      <span>2026</span>
+    </div>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<section style="padding: 2rem 2.5rem 0;">
+  <div class="search-wrap">
+    <span class="search-icon">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    </span>
+
+    <input type="text" placeholder="Rechercher un film, une série, un acteur…" id="searchInput" 
+    oninput="filterMovies(this.value)">
+
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories-sec" style="padding-top: 1.5rem;">
+  <div class="categories" id="catBtns">
+    <button class="cat-btn active" onclick="setCat(this,'Tous')">Tous</button>
+    <button class="cat-btn" onclick="setCat(this,'Action')">Action</button>
+    <button class="cat-btn" onclick="setCat(this,'Thriller')">Thriller</button>
+    <button class="cat-btn" onclick="setCat(this,'Comédie')">Comédie</button>
+    <button class="cat-btn" onclick="setCat(this,'Drame')">Drame</button>
+    <button class="cat-btn" onclick="setCat(this,'Sci-Fi')">Sci-Fi</button>
+    <button class="cat-btn" onclick="setCat(this,'Animation')">Animation</button>
+    <button class="cat-btn" onclick="setCat(this,'Horreur')">Horreur</button>
+  </div>
+</section>
+
+<!-- Statut
+
+<section class="status">
+    
+    <div class="progress-container" id="progressBars"></div>
+  
+    <div class="content" id="contentArea"></div>
+   
+    <div class="caption" id="caption">Caption text</div>
+     
+    <div class="touch-zone left-zone" onclick="prevStatus()"></div>
+    <div class="touch-zone right-zone" onclick="nextStatus()"></div>
+</section> -->
+
+<!-- MOVIES GRID -->
+<section>
+  <div class="section-header">
+    <h2>Films <span>Populaires</span></h2>
+    <a href="voir-tout.html" class="see-all">Voir tout →</a>
+  </div>
+  <div class="movies-grid" id="moviesGrid"></div>
+</section>
+
+<!-- FEATURED SCROLL -->
+<section id="nouveautes">
+  <div class="section-header">
+    <h2>Nouveautés <span>2024</span></h2>
+    <a href="voir-tout.html" class="see-all">Voir tout →</a>
+  </div>
+  <div class="featured-scroll">
+    <div class="feat-card" onclick="openModal({title:'attack on Titan',year:2024,rating:'8.9',genre:'Sci-Fi',duration:'2h 31min'})">
+      <img src="../SARY/titan.jpg" alt="titan">
+      <div class="feat-info">
+        <h3>Attack on Titan</h3>
+        <p>L'ascension de Paul Atreides vers la destinée galactique.</p>
+        <div class="feat-actions">
+          <button class="feat-btn play">▶ Regarder</button>
+          <button class="feat-btn save" onclick="event.stopPropagation();showToast('Ajouté à Ma Liste ✓')">+ Ma Liste</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="feat-card" onclick="openModal({title:'THOR',year:2024,rating:'8.4',genre:'Action',duration:'2h 15min'})">
+      <img src="../SARY/Thor_(film)_poster.jpg" alt="Matrix">
+      <div class="feat-info">
+        <h3>THOR</h3>
+        <p>Néo revient dans un monde encore plus simulé qu'avant.</p>
+        <div class="feat-actions">
+          <button class="feat-btn play">▶ Regarder</button>
+          <button class="feat-btn save" onclick="event.stopPropagation();showToast('Ajouté à Ma Liste ✓')">+ Ma Liste</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat-card" onclick="openModal({title:'Avatar 3',year:2024,rating:'8.1',genre:'Sci-Fi',duration:'3h 04min'})">
+      <img src="../SARY/" alt="Avatar">
+      <div class="feat-info">
+        <h3>Avatar 3</h3>
+        <p>Une nouvelle tribu, un nouveau territoire à défendre.</p>
+        <div class="feat-actions">
+          <button class="feat-btn play">▶ Regarder</button>
+          <button class="feat-btn save" onclick="event.stopPropagation();showToast('Ajouté à Ma Liste ✓')">+ Ma Liste</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="feat-card" onclick="openModal({title:'Joker: Folie à Deux',year:2024,rating:'7.8',genre:'Thriller',duration:'2h 18min'})">
+      <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?w=600&q=80" alt="Joker">
+      <div class="feat-info">
+        <h3>Joker: Folie à Deux</h3>
+        <p>Le chaos s'amplifie dans une danse macabre et musicale.</p>
+        <div class="feat-actions">
+          <button class="feat-btn play">▶ Regarder</button>
+          <button class="feat-btn save" onclick="event.stopPropagation();showToast('Ajouté à Ma Liste ✓')">+ Ma Liste</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat-card" onclick="openModal({title:'Oppenheimer II',year:2024,rating:'8.6',genre:'Drame',duration:'3h 00min'})">
+      <img src="https://images.unsplash.com/photo-1542296332-2e4473faf563?w=600&q=80" alt="Oppenheimer">
+      <div class="feat-info">
+        <h3>Oppenheimer II</h3>
+        <p>Les conséquences sur la famille du père de la bombe atomique.</p>
+        <div class="feat-actions">
+          <button class="feat-btn play">▶ Regarder</button>
+          <button class="feat-btn save" onclick="event.stopPropagation();showToast('Ajouté à Ma Liste ✓')">+ Ma Liste</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- FOOTER -->
+<footer style="margin-top: 3rem;">
+  <div>
+    <div class="footer-logo">NEL<span style="color:#e63946">'</span><span style="color:#e8c84a">SpleX</span></div>
+    <p style="color:var(--muted); font-size:0.75rem; margin-top:4px;">Votre plateforme de films en HD</p>
+  </div>
+  <div class="footer-links">
+    <a href="#">À propos</a>
+    <a href="#">Confidentialité</a>
+    <a href="#">Conditions</a>
+    <a href="#">Contact</a>
+  </div>
+  <div class="footer-copy">© 2024 NEL'SpleX. Tous droits réservés.</div>
+</footer>
+
+<!-- VIDEO MODAL -->
+<div class="modal-overlay" id="videoModal" onclick="handleOverlayClick(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-video-wrap">
+      <video id="mainVideo" controls playsinline>
+        <source src="" type="video/mp4">
+        Votre navigateur ne supporte pas la lecture vidéo.
+      </video>
+    </div>
+    <div class="modal-info">
+      <div class="modal-info-left">
+        <h2 id="modal-title">Titre du Film</h2>
+        <div class="modal-meta">
+          <span class="rating" id="modal-rating">★ 0.0</span>
+          <span id="modal-genre">Genre</span>
+          <span id="modal-year">0000</span>
+          <span id="modal-duration">0h 00min</span>
+        </div>
+      </div>
+      <button class="modal-dl-btn" onclick="triggerDownload()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Télécharger
+      </button>
+
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span>✓</span>
+  <span id="toast-msg">Action effectuée</span>
+</div>
+
+<script src="../JS/script.js"></script>
+</body>
+</html>
